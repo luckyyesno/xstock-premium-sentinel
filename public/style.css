@@ -1,0 +1,92 @@
+/* xStock Premium Sentinel — status page. Plain and readable on purpose:
+   this page exists so a human can watch the agent work, not to be a
+   second dashboard. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 880px;
+  padding: 24px 16px 48px;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #1c2430;
+  background: #faf8f4;
+  line-height: 1.5;
+}
+
+header { border-bottom: 3px double #1c2430; padding-bottom: 12px; }
+h1 { font-size: 28px; margin: 0 0 6px; }
+.tagline { margin: 0 0 10px; font-size: 15px; }
+.meta { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: #445; margin: 4px 0; }
+.attribution { font-size: 12.5px; color: #667; margin: 2px 0 0; }
+
+h2 {
+  font-size: 19px;
+  margin: 28px 0 8px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 4px;
+}
+
+pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  background: #fff;
+  border: 1px solid #d8d2c4;
+  border-radius: 4px;
+  padding: 14px 16px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.feed { list-style: none; margin: 0; padding: 0; }
+.feed li {
+  background: #fff;
+  border: 1px solid #e2ddd0;
+  border-left: 4px solid #b08900;
+  border-radius: 3px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.feed .when {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #667;
+  margin-right: 8px;
+}
+.badge {
+  display: inline-block;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 3px;
+  padding: 1px 6px;
+  margin-right: 8px;
+  color: #fff;
+  background: #555;
+}
+.badge-threshold { background: #b3541e; }
+.badge-flip { background: #5b4bc4; }
+.badge-move { background: #1e6fb3; }
+
+table { border-collapse: collapse; width: 100%; background: #fff; font-size: 13.5px; }
+th, td {
+  border: 1px solid #ddd6c6;
+  padding: 5px 9px;
+  text-align: left;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+}
+th { background: #f1ecdf; font-family: Georgia, serif; font-size: 13px; }
+td.ok { color: #1d7a1d; }
+td.bad { color: #b03030; }
+
+details { margin-bottom: 8px; }
+details summary { cursor: pointer; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+details pre { margin-top: 6px; }
+
+.empty { color: #889; font-style: italic; }
+footer { margin-top: 36px; border-top: 1px solid #ccc; font-size: 13px; color: #445; }
