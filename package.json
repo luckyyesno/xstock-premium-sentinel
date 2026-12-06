@@ -1,0 +1,1 @@
+{"description":"Autonomous agent that monitors tokenized-stock (xStock) premiums vs their underlying US equities and writes plain-language signal briefs, using CoinGecko data and Solana on-chain supply.","engines":{"node":">=22"},"license":"MIT","main":"server.js","name":"xstock-premium-sentinel","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
