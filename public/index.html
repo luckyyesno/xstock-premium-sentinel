@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xStock Premium Sentinel — agent status</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>xStock Premium Sentinel</h1>
+  <p class="tagline">
+    An autonomous agent that watches tokenized US stocks (xStocks) around the
+    clock. Every cycle it pulls the top 30 xStocks from CoinGecko, prices their
+    underlyings, reads on-chain supply on Solana, and writes a brief — flagging
+    any premium that breaches the threshold, flips sign, or jumps between cycles.
+  </p>
+  <p class="meta" id="agent-meta">Loading agent status…</p>
+  <p class="attribution">Data powered by CoinGecko API · Underlyings via Yahoo Finance · On-chain data via Solana mainnet RPC</p>
+</header>
+
+<main>
+  <section>
+    <h2>Latest brief</h2>
+    <pre id="latest-brief">Waiting for the first cycle…</pre>
+  </section>
+
+  <section>
+    <h2>Signal feed</h2>
+    <ul id="signal-feed" class="feed">
+      <li class="empty">No signals recorded yet.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Cycle log</h2>
+    <table id="cycle-log">
+      <thead>
+        <tr>
+          <th>Cycle (UTC)</th>
+          <th>Assets scanned</th>
+          <th>Signals</th>
+          <th>CoinGecko</th>
+          <th>Yahoo</th>
+          <th>Solana</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="6" class="empty">No cycles recorded yet.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Earlier briefs</h2>
+    <div id="older-briefs">
+      <p class="empty">None yet.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    Signal rules: |premium| ≥ <span id="rule-threshold">2</span>% · sign flip vs
+    previous cycle · |Δpremium| ≥ <span id="rule-move">1</span>pp vs previous cycle.
+    Briefs are generated only from fetched data — a failed source is reported, never filled in.
+    JSON: <a href="/api/briefs">/api/briefs</a> · <a href="/api/signals">/api/signals</a> · <a href="/api/cycles">/api/cycles</a>
+  </p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
